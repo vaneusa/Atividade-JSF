@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html">
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Cadastro de Usuários</title>
+    <link rel="stylesheet" href="#{request.contextPath}/css/main.css" />
+</h:head>
+<h:body>
+    <h1>Cadastro de usuário</h1>
+    <h:form id="cadastro" styleClass="formulario">
+        <h:outputLabel for="nome" value="Nome do usuário" styleClass="rotulo" />
+        <div class="linha">
+            <h:inputText id="nome" value="#{pessoa.nome}" styleClass="campo"
+                         required="true" requiredMessage="Digite um nome antes de cadastrar." />
+            <h:commandButton value="Cadastrar" action="#{pessoa.cadastrar}" styleClass="botao" />
+        </div>
+        <h:message for="nome" styleClass="erro" />
+    </h:form>
+
+    <div class="lista">
+        <h2>Nomes cadastrados</h2>
+        <h:outputText value="Nenhum nome cadastrado ainda." styleClass="vazio"
+                      rendered="#{empty pessoa.nomes}" />
+        <h:dataTable value="#{pessoa.nomes}" var="n" styleClass="tabela"
+                     rendered="#{not empty pessoa.nomes}">
+            <h:column>
+                <h:outputText value="#{n}" />
+            </h:column>
+        </h:dataTable>
+    </div>
+</h:body>
+</html>
